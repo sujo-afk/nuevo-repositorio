@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Touch-to-Text · Pantallas del sistema</title>
+<meta name="description" content="Catálogo de las 10 pantallas de Touch-to-Text: prototipo de app para convertir escritura a mano y voz en texto digital.">
+<meta name="theme-color" content="#f4f8fd">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ease-out:cubic-bezier(0.23,1,0.32,1);
+    --bg:#f4f8fd; --surface:#ffffff; --surface-2:#eef4fb; --line:#dbe6f2;
+    --ink:#152033; --ink-2:#42566f; --ink-3:#647b94;
+    --brand:#2f6df6; --brand-ink:#ffffff; --brand-soft:#eaf2ff;
+    --pos:#0a8a5b; --pos-soft:#e7f7f1; --warn:#b45309; --warn-soft:#fff4db;
+    --r-sm:10px; --r-md:14px; --r-lg:20px;
+    --page:#e7eef7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  ::selection{background:#cfe0ff;color:var(--ink)}
+  html{scroll-behavior:smooth}
+  body{font-family:"IBM Plex Sans",system-ui,sans-serif;background:var(--page);color:var(--ink);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
+
+  .doc-head{position:relative;overflow:hidden;isolation:isolate;padding:56px 16px 40px;background:var(--bg)}
+  .aurora{position:absolute;left:-25%;right:-25%;top:-140px;height:420px;z-index:-1;pointer-events:none;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 45%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 45%,transparent 100%)}
+  .blob{position:absolute;border-radius:50%;filter:blur(56px);will-change:transform}
+  .b1{width:300px;height:240px;left:18%;top:50px;background:#b9d2ff;opacity:.75;animation:d1 24s ease-in-out infinite alternate}
+  .b2{width:260px;height:220px;left:52%;top:10px;background:#bcecff;opacity:.65;animation:d2 30s ease-in-out infinite alternate}
+  .b3{width:220px;height:180px;left:40%;top:130px;background:#d7e7ff;opacity:.6;animation:d3 34s ease-in-out infinite alternate}
+  @keyframes d1{to{transform:translate(36px,18px) scale(1.06)}}
+  @keyframes d2{to{transform:translate(-44px,24px) scale(.96)}}
+  @keyframes d3{to{transform:translate(24px,-14px) scale(1.08)}}
+  .wrap{max-width:1240px;margin:0 auto}
+  .doc-head h1{font-size:clamp(30px,5vw,46px);letter-spacing:-0.03em;font-weight:600;line-height:1.08}
+  .doc-head p.lead{margin-top:12px;font-size:16px;line-height:1.65;color:var(--ink-2);max-width:72ch}
+  .facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;font-size:14px;color:var(--ink-2)}
+  .facts b{color:var(--ink);font-weight:600;font-size:20px;display:block;letter-spacing:-0.02em}
+  .credits{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:26px;padding-top:18px;border-top:1px solid rgba(21,32,51,.1);max-width:920px}
+  .credits dt{font-size:12px;font-weight:600;color:var(--ink-3)}
+  .credits dd{font-size:14.5px;color:var(--ink);margin-top:2px;line-height:1.45}
+  .credits .wide{flex-basis:100%}
+
+  .toc{position:sticky;top:0;z-index:10;background:rgba(244,248,253,.86);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);border-bottom:1px solid rgba(21,32,51,.07)}
+  .toc .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+  .toc .wrap::-webkit-scrollbar{display:none}
+  .toc a{flex-shrink:0;text-decoration:none;font-size:13.5px;font-weight:500;color:var(--ink-2);padding:0 12px;min-height:38px;display:inline-flex;align-items:center;border-radius:999px;transition:background-color 160ms ease,color 160ms ease}
+  .toc a:hover{background:#fff;color:var(--ink)}
+
+  section.flow{padding:48px 16px 8px}
+  .flow-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:6px}
+  .flow-head h2{font-size:26px;letter-spacing:-0.02em;font-weight:600}
+  .flow-head span{font-size:14px;color:var(--ink-3)}
+  .flow > .wrap > p{font-size:15px;color:var(--ink-2);line-height:1.65;max-width:72ch;margin-bottom:22px}
+  .screens{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px 22px}
+  figure.screen{margin:0}
+  .frame{width:min(320px,100%);margin:0 auto}
+  .phone{position:relative;background:#fff;border:1px solid rgba(21,32,51,.08);border-radius:28px;padding:10px;box-shadow:0 2px 4px rgba(21,32,51,.05),0 24px 48px -16px rgba(21,32,51,.22);overflow:hidden}
+  .phone::before{content:"";display:block;height:5px;width:84px;border-radius:999px;background:#d7e2ef;margin:2px auto 10px}
+  .phone img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid #e3ebf4;background:#f7faff}
+  figcaption{max-width:320px;margin:14px auto 0}
+  figcaption .n{font-size:12.5px;font-weight:600;color:var(--brand)}
+  figcaption h3{font-size:17px;font-weight:600;letter-spacing:-0.01em;margin-top:2px}
+  figcaption p{font-size:13.5px;line-height:1.55;color:var(--ink-2);margin-top:4px}
+
+  .ds{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .ds-box{background:#fff;border-radius:18px;padding:18px;border:1px solid rgba(21,32,51,.06)}
+  .ds-box h3{font-size:15px;font-weight:600;margin-bottom:12px}
+  .sw-row{display:flex;flex-wrap:wrap;gap:10px}
+  .swatch{width:76px}
+  .swatch i{display:block;height:48px;border-radius:12px;border:1px solid rgba(21,32,51,.08)}
+  .swatch small{display:block;font-size:11.5px;color:var(--ink-2);margin-top:6px;line-height:1.35}
+  .type-scale div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+  .type-scale div:first-child{border-top:0}
+  .type-scale small{font-size:12px;color:var(--ink-3);flex-shrink:0}
+  .rules{list-style:none;font-size:13.5px;line-height:1.55;color:var(--ink-2)}
+  .rules li{padding:7px 0;border-top:1px solid var(--line)}
+  .rules li:first-child{border-top:0}
+  .rules b{color:var(--ink);font-weight:600}
+
+  footer{padding:48px 16px 64px;font-size:13px;color:var(--ink-3)}
+  .reveal .phone{animation:enter 460ms var(--ease-out) both}
+  @keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  @media (prefers-reduced-motion: reduce){.blob,.reveal .phone{animation:none}}
+  @media (max-width:640px){.doc-head{padding-top:44px}.credits{gap:10px 20px}}
+</style>
+</head>
+<body>
+
+<header class="doc-head">
+  <div class="aurora"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+  <div class="wrap">
+    <h1>Touch-to-Text<br>Pantallas del sistema</h1>
+    <p class="lead">Catálogo de las 10 pantallas del prototipo, ordenadas según el recorrido del usuario: accede, revisa su inicio, escribe o dicta, obtiene el resultado y consulta su historial, cuenta y planes.</p>
+    <div class="facts">
+      <div><b>10</b>pantallas</div>
+      <div><b>4</b>secciones en la barra inferior</div>
+      <div><b>1</b>PWA instalable</div>
+      <div><b>2</b>modos: claro y oscuro</div>
+    </div>
+    <dl class="credits">
+      <div><dt>Materia</dt><dd>Inteligencia Artificial · Escuela 47</dd></div>
+      <div><dt>Docente</dt><dd>Ing. Leonardo Lara</dd></div>
+      <div class="wide"><dt>Integrantes</dt><dd>Miguel Meneses · Jose Subero · Abril Briceño</dd></div>
+      <div class="wide"><dt>Institución</dt><dd>Instituto Universitario Politécnico "Santiago Mariño" · Extensión Puerto Ordaz</dd></div>
+    </dl>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Secciones">
+  <div class="wrap">
+    <a href="#acceso">1 · Acceso</a>
+    <a href="#inicio">2 · Inicio</a>
+    <a href="#escritura">3 · Escritura</a>
+    <a href="#actividad">4 · Historial y cuenta</a>
+    <a href="#sistema">Sistema de diseño</a>
+  </div>
+</nav>
+
+<main>
+  <section class="flow" id="acceso">
+    <div class="wrap">
+      <div class="flow-head"><h2>1 · Acceso</h2><span>3 pantallas</span></div>
+      <p>El usuario entra al prototipo con una cuenta local demostrativa y una verificación simulada. Estas pantallas preparan el flujo antes de llegar a las funciones principales.</p>
+      <div class="screens">
+        <figure class="screen"><div class="frame"><div class="phone"><img src="./screenshots/iniciar-sesion.jpg" alt="Pantalla de iniciar sesión"></div></div><figcaption><div class="n">Pantalla 01</div><h3>Iniciar sesión</h3><p>Acceso con correo y contraseña local de demostración, con opción para crear una cuenta nueva.</p></figcaption></figure>
+        <figure class="screen"><div class="frame"><div class="phone"><img src="./screenshots/crear-cuenta.jpg" alt="Pantalla de crear cuenta"></div></div><figcaption><div class="n">Pantalla 02</div><h3>Crear cuenta</h3><p>Registro local en el dispositivo para probar el flujo completo sin backend ni servicios externos de autenticación.</p></figcaption></figure>
+        <figure class="screen"><div class="frame"><div class="phone"><img src="./screenshots/verificacion-2-pasos.jpg" alt="Pantalla de verificación en 2 pasos"></div></div><figcaption><div class="n">Pantalla 03</div><h3>Verificación en 2 pasos</h3><p>Verificación simulada por PIN o huella para representar un desbloqueo rápido antes de entrar a la app.</p></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="flow" id="inicio">
+    <div class="wrap">
+      <div class="flow-head"><h2>2 · Inicio</h2><span>1 pantalla</span></div>
+      <p>El inicio resume la actividad local del usuario y ofrece accesos directos para comenzar una nueva escritura o dictado, evitando repetir la navegación inferior.</p>
+      <div class="screens">
+        <figure class="screen"><div class="frame"><div class="phone"><img src="./screenshots/inicio.jpg" alt="Pantalla de inicio"></div></div><figcaption><div class="n">Pantalla 04</div><h3>Inicio</h3><p>Muestra métricas locales, acciones rápidas y actividad reciente para retomar conversiones anteriores.</p></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="flow" id="escritura">
+    <div class="wrap">
+      <div class="flow-head"><h2>3 · Escritura y resultado</h2><span>3 capturas</span></div>
+      <p>El flujo principal permite escribir a mano en el lienzo, convertir los trazos a texto, usar dictado por voz y revisar el resultado con acciones útiles.</p>
+      <div class="screens">
+        <figure class="screen"><div class="frame"><div class="phone"><img src="./screenshots/lienzo-1.jpg" alt="Pantalla de lienzo parte 1"></div></div><figcaption><div class="n">Pantalla 05</div><h3>Lienzo</h3><p>Área de escritura con idioma, suavizado, grosor, convertir, deshacer, limpiar y dictado por voz.</p></figcaption></figure>
+        <figure class="screen"><div class="frame"><div class="phone"><img src="./screenshots/lienzo-2.jpg" alt="Pantalla de lienzo parte 2"></div></div><figcaption><div class="n">Pantalla 05 · detalle</div><h3>Lienzo en uso</h3><p>Vista del lienzo con trazos escritos, mostrando cómo el usuario prepara el contenido antes de convertirlo.</p></figcaption></figure>
+        <figure class="screen"><div class="frame"><div class="phone"><img src="./screenshots/resultado.jpg" alt="Pantalla de resultado"></div></div><figcaption><div class="n">Pantalla 06</div><h3>Resultado</h3><p>Texto reconocido editable con sugerencias, copia, lectura en voz alta, borrado y acceso a nueva escritura.</p></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="flow" id="actividad">
+    <div class="wrap">
+      <div class="flow-head"><h2>4 · Historial y cuenta</h2><span>4 pantallas</span></div>
+      <p>El usuario puede consultar conversiones previas, administrar su cuenta local, ajustar preferencias y ver planes demostrativos dentro del mismo prototipo.</p>
+      <div class="screens">
+        <figure class="screen"><div class="frame"><div class="phone"><img src="./screenshots/historial.jpg" alt="Pantalla de historial"></div></div><figcaption><div class="n">Pantalla 07</div><h3>Historial</h3><p>Lista local de conversiones guardadas con texto, fecha e idioma, con opción de ver o eliminar.</p></figcaption></figure>
+        <figure class="screen"><div class="frame"><div class="phone"><img src="./screenshots/cuenta.jpg" alt="Pantalla de cuenta"></div></div><figcaption><div class="n">Pantalla 08</div><h3>Cuenta</h3><p>Perfil local, apariencia claro/oscuro, verificación en 2 pasos simulada y cierre de sesión.</p></figcaption></figure>
+        <figure class="screen"><div class="frame"><div class="phone"><img src="./screenshots/diccionario-local.jpg" alt="Pantalla de diccionario local"></div></div><figcaption><div class="n">Pantalla 09</div><h3>Diccionario local</h3><p>Palabras guardadas en el navegador para apoyar correcciones y sugerencias durante el uso.</p></figcaption></figure>
+        <figure class="screen"><div class="frame"><div class="phone"><img src="./screenshots/planes.jpg" alt="Pantalla de planes"></div></div><figcaption><div class="n">Pantalla 10</div><h3>Planes</h3><p>Planes visuales de referencia dentro del prototipo, sin cobros ni limitaciones reales.</p></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="flow" id="sistema">
+    <div class="wrap">
+      <div class="flow-head"><h2>Sistema de diseño</h2><span>Touch-to-Text</span></div>
+      <p>La interfaz usa un estilo claro, limpio y mobile-first, con acentos azules, componentes redondeados y soporte para modo oscuro en la app.</p>
+      <div class="ds">
+        <div class="ds-box">
+          <h3>Color</h3>
+          <div class="sw-row">
+            <div class="swatch"><i style="background:#152033"></i><small>Tinta<br>#152033</small></div>
+            <div class="swatch"><i style="background:#2F6DF6"></i><small>Primario<br>#2F6DF6</small></div>
+            <div class="swatch"><i style="background:#EAF2FF"></i><small>Suave<br>#EAF2FF</small></div>
+            <div class="swatch"><i style="background:#F4F8FD"></i><small>Fondo<br>#F4F8FD</small></div>
+            <div class="swatch"><i style="background:#0A8A5B"></i><small>Correcto<br>#0A8A5B</small></div>
+            <div class="swatch"><i style="background:#DC2626"></i><small>Alerta<br>#DC2626</small></div>
+          </div>
+        </div>
+        <div class="ds-box">
+          <h3>Tipografía · IBM Plex Sans</h3>
+          <div class="type-scale">
+            <div><span style="font-size:26px;font-weight:600;letter-spacing:-0.03em">Título</span><small>26 / Semibold</small></div>
+            <div><span style="font-size:20px;font-weight:600;letter-spacing:-0.02em">Encabezado</span><small>20 / Semibold</small></div>
+            <div><span style="font-size:15px;font-weight:600">Sección</span><small>15 / Semibold</small></div>
+            <div><span style="font-size:14px">Cuerpo y botones</span><small>14 / Regular-Medium</small></div>
+            <div><span style="font-size:12px;color:var(--ink-3)">Ayuda y metadatos</span><small>12 / Regular</small></div>
+          </div>
+        </div>
+        <div class="ds-box">
+          <h3>Reglas</h3>
+          <ul class="rules">
+            <li><b>Mobile-first:</b> navegación inferior, tarjetas claras y objetivos táctiles amplios.</li>
+            <li><b>Honestidad:</b> cuentas, 2FA y planes son simulados; el reconocimiento de trazos requiere internet.</li>
+            <li><b>Persistencia local:</b> diccionario, historial, sesión y preferencias se guardan en el dispositivo.</li>
+            <li><b>PWA:</b> instalable desde navegador, con service worker y base preparada para Capacitor/APK.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Touch-to-Text · catálogo de pantallas · prototipo académico · 2026<br>
+    Inteligencia Artificial · Ing. Leonardo Lara · Miguel Meneses, Jose Subero y Abril Briceño · IUPSM Puerto Ordaz
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('reveal'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -80px 0px' });
+  document.querySelectorAll('figure.screen').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
